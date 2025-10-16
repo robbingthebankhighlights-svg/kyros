@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #f5f5f7;
+            background: #000;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            max-width: 980px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: 0.011em;
+            color: #f5f5f7;
+        }
+
+        .logo-academy {
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            font-size: 12px;
+        }
+
+        .nav-links a {
+            color: #f5f5f7;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 100px;
+            text-align: center;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 10px 20px;
+            border-radius: 980px;
+            margin-bottom: 32px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #10b981;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.1s forwards;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .hero-badge::before {
+            content: '🔥';
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #f5f5f7;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero h1 .text-white {
+            color: #f5f5f7;
+            display: block;
+        }
+
+        .hero h1 .text-green {
+            color: #10b981;
+            display: block;
+            font-weight: 700;
+        }
+
+        .hero h1 .text-secondary {
+            color: #f5f5f7;
+            display: block;
+            font-size: 56px;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+
+        .hero .hero-description {
+            font-size: 19px;
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: 0em;
+            color: #a1a1a6;
+            margin: 24px auto 40px;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            line-height: 1.17648;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-secondary {
+            color: #10b981;
+            font-size: 17px;
+            line-height: 1.17648;
+            font-weight: 500;
+            letter-spacing: -0.022em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 16px 32px;
+        }
+
+        .btn-secondary::after {
+            content: '';
+            position: absolute;
+            bottom: 14px;
+            left: 32px;
+            right: 32px;
+            height: 1px;
+            background: #10b981;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-secondary:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn-secondary:hover {
+            color: #059669;
+        }
+
+        .social-proof {
+            font-size: 15px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+            margin-top: 16px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-proof::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 80px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+            background: rgba(16, 185, 129, 0.05);
+            padding: 32px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .hero-stat:hover {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .hero-stat-number {
+            font-size: 56px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #10b981;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .hero-stat-label {
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #86868b;
+        }
+
+        .hero-tip {
+            font-size: 14px;
+            color: #6e6e73;
+            margin-top: 32px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(16, 185, 129, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .particle:nth-child(2) {
+            left: 30%;
+            animation-delay: 2s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(3) {
+            left: 50%;
+            animation-delay: 4s;
+            animation-duration: 18s;
+        }
+
+        .particle:nth-child(4) {
+            left: 70%;
+            animation-delay: 1s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(5) {
+            left: 90%;
+            animation-delay: 3s;
+            animation-duration: 16s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll animations for sections */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card animations */
+        .testimonial-card,
+        .step,
+        .feature,
+        .comparison-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .testimonial-card.visible,
+        .step.visible,
+        .feature.visible,
+        .comparison-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger animation delays */
+        .testimonial-card:nth-child(1) { transition-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { transition-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { transition-delay: 0.3s; }
+
+        .step:nth-child(1) { transition-delay: 0.1s; }
+        .step:nth-child(2) { transition-delay: 0.2s; }
+        .step:nth-child(3) { transition-delay: 0.3s; }
+        .step:nth-child(4) { transition-delay: 0.4s; }
+        .step:nth-child(5) { transition-delay: 0.5s; }
+
+        .feature:nth-child(1) { transition-delay: 0.1s; }
+        .feature:nth-child(2) { transition-delay: 0.2s; }
+        .feature:nth-child(3) { transition-delay: 0.3s; }
+        .feature:nth-child(4) { transition-delay: 0.4s; }
+
+        .comparison-card:nth-child(1) { transition-delay: 0.1s; }
+        .comparison-card:nth-child(2) { transition-delay: 0.2s; }
+
+        /* Section */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            color: #f5f5f7;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            color: #a1a1a6;
+            margin-top: 8px;
+        }
+
+        /* Story */
+        .story {
+            background: #0a0a0a;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, #1a2332 0%, #0f1721 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .story-text h3 {
+            font-size: 32px;
+            line-height: 1.125;
+            font-weight: 600;
+            letter-spacing: 0.004em;
+            color: #f5f5f7;
+            margin-bottom: 16px;
+        }
+
+        .story-text p {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #a1a1a6;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            color: #2997ff;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+        }
+
+        /* Comparison */
+        .comparison {
+            background: #000;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .comparison-card {
+            background: #0a0a0a;
+            padding: 48px 40px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card:hover {
+            border-color: rgba(41, 151, 255, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .comparison-card h3 {
+            font-size: 24px;
+            line-height: 1.16667;
+            font-weight: 600;
+            letter-spacing: 0.009em;
+            color: #f5f5f7;
+            margin-bottom: 24px;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card li {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #a1a1a6;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .comparison-card li:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-card.good {
+            border: 2px solid #10b981;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), 0 0 60px rgba(16, 185, 129, 0.2);
+            position: relative;
+        }
+
+        .comparison-card.good::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            padding: 2px;
+            background: linear-gradient(135deg, #10b981, #059669, #10b981);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.6;
+            animation: glowRotate 3s linear infinite;
+        }
+
+        @keyframes glowRotate {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .comparison-card.good li::before {
+            content: '✓ ';
+            color: #10b981;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .comparison-card.bad li::before {
+            content: '× ';
+            color: #86868b;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #0a0a0a;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: #000;
+            padding: 36px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(41, 151, 255, 0.5);
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a2332 0%, #0f1721 100%);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-name {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+            color: #f5f5f7;
+            margin-bottom: 4px;
+        }
+
+        .testimonial-results {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 600;
+            letter-spacing: -0.016em;
+            color: #2997ff;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-quote {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: #000;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 352px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .bento-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bento-card:nth-child(1) { transition-delay: 0.1s; }
+        .bento-card:nth-child(2) { transition-delay: 0.2s; }
+        .bento-card:nth-child(3) { transition-delay: 0.3s; }
+        .bento-card:nth-child(4) { transition-delay: 0.4s; }
+        .bento-card:nth-child(5) { transition-delay: 0.5s; }
+        .bento-card:nth-child(6) { transition-delay: 0.6s; }
+
+        .bento-card:hover {
+            border-color: rgba(41, 151, 255, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.03);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .bento-card.large {
+            grid-column: span 2;
+        }
+
+        .bento-card.tall {
+            grid-row: span 2;
+        }
+
+        .bento-background {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a2332 0%, #0f1721 100%);
+            font-size: 80px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bento-card.large .bento-background,
+        .bento-card.tall .bento-background {
+            height: 100%;
+        }
+
+        .bento-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-header {
+            transition: all 0.3s ease;
+        }
+
+        .bento-card:hover .bento-header {
+            transform: translateY(-10px);
+        }
+
+        .bento-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+            transition: all 0.3s ease;
+            transform-origin: left;
+        }
+
+        .bento-card:hover .bento-icon {
+            transform: scale(0.75);
+        }
+
+        .bento-title {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 600;
+            letter-spacing: 0.011em;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .bento-description {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+            max-width: 400px;
+        }
+
+        .bento-cta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2997ff;
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: none;
+            margin-top: 16px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .bento-card:hover .bento-cta {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bento-cta:hover {
+            color: #0071e3;
+        }
+
+        .bento-cta::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .bento-cta:hover::after {
+            transform: translateX(4px);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 32px 20px;
+            background: #0a0a0a;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-4px);
+            border-color: rgba(41, 151, 255, 0.5);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2997ff 0%, #0071e3 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            line-height: 1.21053;
+            font-weight: 600;
+            letter-spacing: 0.012em;
+            color: #fff;
+            margin: 0 auto 16px;
+        }
+
+        .step h3 {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+        }
+
+        /* Community */
+        .community {
+            background: linear-gradient(135deg, #0a1628 0%, #051018 100%);
+            color: #f5f5f7;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .community::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(41, 151, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .community .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .community h2 {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            color: #f5f5f7;
+            margin-bottom: 12px;
+        }
+
+        .community > .container > p {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            color: #a1a1a6;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature {
+            background: rgba(10, 22, 40, 0.5);
+            backdrop-filter: blur(20px);
+            padding: 32px 24px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: rgba(10, 22, 40, 0.8);
+            border-color: rgba(41, 151, 255, 0.5);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .feature h3 {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #a1a1a6;
+            margin: 0;
+        }
+
+        /* Guarantee */
+        .guarantee {
+            background: #0a0a0a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guarantee::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .guarantee-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 32px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .guarantee-icon::before {
+            content: '🛡️';
+            font-size: 40px;
+        }
+
+        .guarantee-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guarantee-content h2 {
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: 0em;
+            color: #f5f5f7;
+            margin-bottom: 16px;
+        }
+
+        .guarantee-content h2 .highlight {
+            color: #10b981;
+        }
+
+        .guarantee-content > p {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #a1a1a6;
+            margin-bottom: 60px;
+        }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .guarantee-section {
+            background: rgba(10, 10, 10, 0.5);
+            padding: 40px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        .guarantee-section h3 {
+            font-size: 24px;
+            line-height: 1.16667;
+            font-weight: 600;
+            letter-spacing: 0.009em;
+            color: #f5f5f7;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guarantee-section h3::before {
+            font-size: 28px;
+        }
+
+        .guarantee-section.conditions h3::before {
+            content: '✓';
+            color: #10b981;
+        }
+
+        .guarantee-section.reasons h3::before {
+            content: '📈';
+        }
+
+        .guarantee-section.timing h3::before {
+            content: '⏱️';
+        }
+
+        .guarantee-list {
+            list-style: none;
+        }
+
+        .guarantee-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .guarantee-list li:last-child {
+            border-bottom: none;
+        }
+
+        .guarantee-list li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .guarantee-list li strong {
+            color: #f5f5f7;
+            font-weight: 600;
+        }
+
+        .guarantee-list li span {
+            color: #86868b;
+            font-size: 14px;
+            line-height: 1.42859;
+        }
+
+        .guarantee-text {
+            color: #86868b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .guarantee-contract {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-top: 24px;
+        }
+
+        .guarantee-contract strong {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .guarantee-contract p {
+            color: #a1a1a6;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .guarantee-stats {
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 18px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .guarantee-stats-number {
+            font-size: 64px;
+            line-height: 1;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 8px;
+        }
+
+        .guarantee-stats-label {
+            font-size: 14px;
+            color: #86868b;
+        }
+
+        /* FAQ */
+        .faq {
+            background: #000;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 24px 0;
+            cursor: pointer;
+            font-size: 19px;
+            line-height: 1.21053;
+            font-weight: 600;
+            letter-spacing: 0.012em;
+            color: #f5f5f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: opacity 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            opacity: 0.7;
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            color: #86868b;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0;
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #86868b;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: #2997ff;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-bottom: 24px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #0a1628 0%, #000 100%);
+            color: #f5f5f7;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(41, 151, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta h2 {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            color: #f5f5f7;
+            margin-bottom: 12px;
+        }
+
+        .final-cta > .container > p {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            color: #a1a1a6;
+            margin-bottom: 32px;
+        }
+
+        .final-cta .btn-primary {
+            margin-bottom: 20px;
+        }
+
+        .urgency {
+            font-size: 14px;
+            line-height: 1.42859;
+            font-weight: 400;
+            letter-spacing: -0.016em;
+            color: #86868b;
+            margin-top: 16px;
+        }
+
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float::before {
+            content: '💬';
+            font-size: 28px;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-instagram {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            position: relative;
+        }
+
+        .footer-instagram::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .instagram-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 16px;
+            border-radius: 980px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 500;
+        }
+
+        .instagram-badge::before {
+            content: '📸';
+            font-size: 16px;
+        }
+
+        .footer-instagram h2 {
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 600;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .footer-instagram h2 .highlight {
+            color: #10b981;
+        }
+
+        .footer-instagram .subtitle {
+            font-size: 28px;
+            line-height: 1.2;
+            font-weight: 400;
+            color: #f5f5f7;
+            margin-bottom: 16px;
+        }
+
+        .footer-instagram p {
+            font-size: 17px;
+            line-height: 1.47059;
+            color: #86868b;
+            max-width: 700px;
+            margin: 0 auto 32px;
+        }
+
+        .instagram-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(131, 58, 180, 0.3);
+            margin-bottom: 32px;
+        }
+
+        .instagram-button::before {
+            content: '📸';
+            font-size: 24px;
+        }
+
+        .instagram-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(131, 58, 180, 0.5);
+        }
+
+        .instagram-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .instagram-stat {
+            text-align: center;
+        }
+
+        .instagram-stat-number {
+            font-size: 48px;
+            line-height: 1;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .instagram-stat-label {
+            font-size: 14px;
+            color: #86868b;
+        }
+
+        .footer-tip {
+            font-size: 14px;
+            color: #6e6e73;
+            margin-top: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 60px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            line-height: 1.33337;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #86868b;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #2997ff;
+        }
+
+        footer p {
+            font-size: 12px;
+            line-height: 1.33337;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #6e6e73;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #f5f5f7;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 44px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 9998;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu li {
+            padding: 12px 0;
+        }
+
+        .mobile-menu a {
+            color: #f5f5f7;
+            text-decoration: none;
+            font-size: 17px;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #2997ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 1068px) {
+            .container {
+                padding: 0 32px;
+            }
+
+            nav {
+                padding: 0 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: 48px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+                line-height: 1.1;
+            }
+
+            .hero .subhead {
+                font-size: 21px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .hero-stat-number {
+                font-size: 40px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .section-header p {
+                font-size: 17px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-card.large,
+            .bento-card.tall {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .final-cta h2 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .guarantee-content {
+                padding: 40px 24px;
+            }
+
+            .story-image {
+                font-size: 80px;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">Kyros <span class="logo-academy">Academy</span></div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#metodo">El Método</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#programa">Programa</a></li>
+                <li><a href="#preguntas">Preguntas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#metodo">El Método</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#programa">Programa</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-badge">Más de 1,247 transformaciones reales</span>
+            <h1>
+                <span class="text-white">Mira mi</span>
+                <span class="text-green">transformación real</span>
+                <span class="text-secondary">en 90 días</span>
+            </h1>
+            <p class="hero-description">Contenido diario sobre biohacking, entrenamientos, nutrición y resultados reales de la comunidad. Únete a una metodología probada que optimiza tu salud hormonal sin dietas restrictivas ni vivir en el gimnasio.</p>
+            <div class="cta-group">
+                <a href="#clase" class="btn-primary">Ver clase gratis</a>
+                <a href="#programa" class="btn-secondary">Conocer el programa →</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">90</span>
+                    <span class="hero-stat-label">Días de transformación</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">100%</span>
+                    <span class="hero-stat-label">Garantía de resultados</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">24/7</span>
+                    <span class="hero-stat-label">Soporte personalizado</span>
+                </div>
+            </div>
+            <p class="hero-tip">Tips gratuitos, transformaciones reales y motivación diaria para tu viaje</p>
+        </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story" id="metodo">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-image">💪</div>
+                <div class="story-text">
+                    <h3>Por qué creé este método</h3>
+                    <p>Durante años probé todo. Dietas extremas, cardio interminable, suplementos carísimos. Nada funcionaba a largo plazo.</p>
+                    <p>Hasta que entendí algo fundamental: tu cuerpo no es una calculadora de calorías. Es un sistema biológico que responde a hormonas, nutrición real y entrenamiento inteligente.</p>
+                    <p>Cuando optimicé estos tres pilares, todo cambió.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number">+15kg</span>
+                            <span class="stat-label">Músculo magro</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">-8kg</span>
+                            <span class="stat-label">Grasa corporal</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">90</span>
+                            <span class="stat-label">Días</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2>Un método diferente</h2>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-card bad">
+                    <h3>Lo que no funciona</h3>
+                    <ul>
+                        <li>Dietas restrictivas insostenibles</li>
+                        <li>Cardio excesivo que quema músculo</li>
+                        <li>Información genérica de internet</li>
+                        <li>Entrenar sin plan personalizado</li>
+                        <li>Cero seguimiento ni ajustes</li>
+                        <li>Resultados lentos o inexistentes</li>
+                    </ul>
+                </div>
+                <div class="comparison-card good">
+                    <h3>Mi método</h3>
+                    <ul>
+                        <li>Nutrición personalizada y flexible</li>
+                        <li>Entrenamiento eficiente de 45 min</li>
+                        <li>Optimización hormonal natural</li>
+                        <li>Seguimiento semanal personalizado</li>
+                        <li>Ajustes constantes según progreso</li>
+                        <li>Resultados visibles en 90 días</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resultados reales</h2>
+                <p>De personas que decidieron transformarse</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-image">🔥</div>
+                    <div class="testimonial-name">Carlos M., 34</div>
+                    <div class="testimonial-results">+10kg músculo, -7kg grasa</div>
+                    <p class="testimonial-quote">Pensé que era imposible a mi edad. Ahora tengo más energía que a los 25.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-image">💪</div>
+                    <div class="testimonial-name">Laura S., 29</div>
+                    <div class="testimonial-results">+6kg músculo, -9kg grasa</div>
+                    <p class="testimonial-quote">Comiendo más de lo que comía antes, logré estos resultados.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-image">⚡</div>
+                    <div class="testimonial-name">Miguel R., 41</div>
+                    <div class="testimonial-results">+8kg músculo, -5kg grasa</div>
+                    <p class="testimonial-quote">Después de años probando todo, este método finalmente funcionó.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="programa">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tu transformación paso a paso</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Evaluación</h3>
+                    <p>Análisis completo de tu punto de partida</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Nutrición</h3>
+                    <p>Plan flexible con comida real</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Entrenamiento</h3>
+                    <p>Rutinas eficientes optimizadas</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Optimización</h3>
+                    <p>Estrategias hormonales naturales</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Seguimiento</h3>
+                    <p>Revisión semanal y ajustes</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 80px;">
+                <h2>Todo lo que incluye el programa</h2>
+                <p>Acceso completo a herramientas, recursos y soporte</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-card large">
+                    <div class="bento-background">📊</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">📊</span>
+                            <h3 class="bento-title">Plan nutricional personalizado</h3>
+                            <p class="bento-description">Diseñado específicamente para tu metabolismo, objetivos y estilo de vida. Ajustes semanales basados en tu progreso.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Conocer más</a>
+                    </div>
+                </div>
+
+                <div class="bento-card tall">
+                    <div class="bento-background">💪</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">💪</span>
+                            <h3 class="bento-title">Rutinas de entrenamiento</h3>
+                            <p class="bento-description">Programas adaptados a tu nivel con videos explicativos de cada ejercicio.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Ver ejemplo</a>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="bento-background" style="height: 120px; font-size: 48px;">📱</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">📱</span>
+                            <h3 class="bento-title">App exclusiva</h3>
+                            <p class="bento-description">Tracking completo de progreso, métricas y comunicación directa.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Descubrir</a>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="bento-background" style="height: 120px; font-size: 48px;">🧬</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">🧬</span>
+                            <h3 class="bento-title">Optimización hormonal</h3>
+                            <p class="bento-description">Estrategias naturales para maximizar testosterona, hormona del crecimiento y metabolismo.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Aprender más</a>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="bento-background" style="height: 120px; font-size: 48px;">👥</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">👥</span>
+                            <h3 class="bento-title">Comunidad privada</h3>
+                            <p class="bento-description">Red de apoyo con personas en tu misma situación. Motivación constante.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Unirme</a>
+                    </div>
+                </div>
+
+                <div class="bento-card large">
+                    <div class="bento-background">📞</div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <span class="bento-icon">📞</span>
+                            <h3 class="bento-title">Soporte directo 24/7</h3>
+                            <p class="bento-description">Contacto inmediato con el equipo por WhatsApp. Resolvemos tus dudas en tiempo real, sin esperas.</p>
+                        </div>
+                        <a href="#clase" class="bento-cta">Empezar ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section class="community">
+        <div class="container">
+            <h2>Una comunidad que te impulsa</h2>
+            <p>No estás solo. Forma parte de una red de apoyo con premios reales por tu progreso.</p>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>Contacto directo</h3>
+                    <p>WhatsApp 24/7 con el equipo</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎥</div>
+                    <h3>Clases en vivo</h3>
+                    <p>Sesiones cada 15 días</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Sistema de rangos</h3>
+                    <p>Bronce a Platino mientras avanzas</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>Premios reales</h3>
+                    <p>Hasta €3,000 por tu progreso</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon"></div>
+                <h2><span class="highlight">Garantía Total</span> de Resultados</h2>
+                <p>Estoy tan seguro del método que te ofrezco una garantía sin precedentes</p>
+
+                <div class="guarantee-grid">
+                    <div class="guarantee-section conditions">
+                        <h3>Si Sigues el Método y No Obtienes Resultados:</h3>
+                        <ul class="guarantee-list">
+                            <li>
+                                <span><strong>Reembolso 100% garantizado</strong><br>Sin preguntas, sin condiciones ocultas</span>
+                            </li>
+                            <li>
+                                <span><strong>Hasta el día 60 del programa</strong><br>2 meses completos para validar el método</span>
+                            </li>
+                            <li>
+                                <span><strong>Solo debes seguir las indicaciones</strong><br>Asistencia a sesiones y cumplimiento del plan</span>
+                            </li>
+                        </ul>
+                        <div class="guarantee-contract">
+                            <p><strong>Contrato firmado:</strong> Esta garantía queda por escrito y es legalmente vinculante. Tu inversión está protegida.</p>
+                        </div>
+                    </div>
+
+                    <div class="guarantee-section reasons">
+                        <h3>¿Por qué puedo garantizarlo?</h3>
+                        <p class="guarantee-text">Porque el método funciona. En 3 años, solo el 2% de clientes han solicitado reembolso, y todos fueron casos de no seguimiento del plan.</p>
+                        
+                        <div class="guarantee-section timing" style="margin-top: 24px; padding: 24px; background: rgba(0, 0, 0, 0.3);">
+                            <h3 style="font-size: 19px; margin-bottom: 12px;">¿Cuánto tiempo toma?</h3>
+                            <p class="guarantee-text" style="margin: 0;">Los primeros resultados visibles aparecen en 2 semanas. A los 30 días, el cambio es innegable. A los 90 días, la transformación es completa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guarantee-stats">
+                    <div class="guarantee-stats-number">98%</div>
+                    <div class="guarantee-stats-label">De éxito con clientes comprometidos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="preguntas">
+        <div class="container">
+            <div class="section-header">
+                <h2>Preguntas frecuentes</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Necesito experiencia previa en el gimnasio?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Para nada. El programa se adapta completamente a tu nivel actual. Tenemos personas que nunca pisaron un gimnasio y otras con años de experiencia. Tu plan será personalizado para tu punto de partida.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿El programa se adapta a mi situación personal?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Totalmente. Trabajamos con personas de todos los perfiles: padres ocupados, profesionales con poco tiempo, personas con restricciones alimentarias. El plan se construye alrededor de tu vida.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Qué pasa si no puedo seguir el plan al 100%?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        La vida pasa, lo entendemos. Por eso hacemos ajustes semanales. Si una semana es caótica, adaptamos el plan. Lo importante es la consistencia a medio plazo, no la perfección diaria.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Necesito comprar suplementos caros?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        No. La base son alimentos reales. Los suplementos que recomendamos son básicos y económicos: proteína, creatina, omega-3. Nada de fórmulas mágicas de €200 al mes.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Hay opciones de pago?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Sí, ofrecemos facilidades de pago para que el dinero no sea un obstáculo. Hablamos de ello en la llamada de evaluación inicial.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿La atención es realmente personalizada?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Atención 100% personalizada. Tendrás contacto directo por WhatsApp, revisiones semanales de tu progreso y ajustes constantes. Nada de respuestas automáticas ni bots.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="clase">
+        <div class="container">
+            <h2>Empieza tu transformación hoy</h2>
+            <p>Accede a la clase gratuita y descubre el primer paso.</p>
+            <a href="#" class="btn-primary">Ver clase gratis</a>
+            <p class="urgency">Solo 15 plazas disponibles este mes</p>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-instagram">
+                <span class="instagram-badge">Sígueme en Instagram</span>
+                <h2>Mira mi <span class="highlight">transformación real</span></h2>
+                <p class="subtitle">en Instagram</p>
+                <p>Contenido diario sobre biohacking, entrenamientos, nutrición y resultados reales de la comunidad. Únete a +50K seguidores que ya están transformándose.</p>
+                <a href="https://instagram.com/tuusuario" target="_blank" class="instagram-button">Seguir en Instagram</a>
+                <div class="instagram-stats">
+                    <div class="instagram-stat">
+                        <span class="instagram-stat-number">50K+</span>
+                        <span class="instagram-stat-label">Seguidores</span>
+                    </div>
+                    <div class="instagram-stat">
+                        <span class="instagram-stat-number">2K+</span>
+                        <span class="instagram-stat-label">Posts</span>
+                    </div>
+                    <div class="instagram-stat">
+                        <span class="instagram-stat-number">Diario</span>
+                        <span class="instagram-stat-label">Contenido</span>
+                    </div>
+                </div>
+                <p class="footer-tip">Tips gratuitos, transformaciones reales y motivación diaria para tu viaje</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Política de privacidad</a>
+                <a href="#">Términos de servicio</a>
+                <a href="#">Contacto</a>
+            </div>
+            <p>Copyright © 2025 Kyros Academy. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 44;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 0) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // WhatsApp float button click
+        document.querySelector('.whatsapp-float').addEventListener('click', () => {
+            window.open('https://wa.me/1234567890', '_blank');
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.testimonial-card, .step, .feature, .comparison-card, .fade-in-section, .bento-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
